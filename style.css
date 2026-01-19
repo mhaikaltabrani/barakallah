@@ -1,0 +1,888 @@
+:root {
+    --primary-color: #ff6b93;
+    --secondary-color: #6a5af9;
+    --sakura-color: #ff9eb5;
+    --fuji-color: #7b9acc;
+    --snow-color: #f0f8ff;
+    --text-color: #2c3e50;
+    --dark-text: #1a252f;
+    --board-color: rgba(255, 255, 255, 0.96);
+    --board-border: #ffccd5;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --countdown-color: #ff7eb3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #e6f7ff 0%, #f0f8ff 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Background Image */
+.background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('bekgron.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    opacity: 0.7;
+}
+
+h1, h2, h3 {
+    font-family: 'Mochiy Pop One', sans-serif;
+    color: var(--primary-color);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 20;
+}
+
+/* Countdown Timer Styles - DIATAS TAPI TIDAK MENUTUP */
+.countdown-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    border: 2px solid var(--sakura-color);
+    z-index: 40;
+    text-align: center;
+}
+
+.countdown-title {
+    font-family: 'Mochiy Pop One', sans-serif;
+    font-size: 1.3rem;
+    color: var(--countdown-color);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.countdown-title i {
+    color: var(--primary-color);
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 65px;
+    padding: 8px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 10px;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.time-unit .number {
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-family: 'Mochiy Pop One', sans-serif;
+    margin-bottom: 3px;
+}
+
+.time-unit .label {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.countdown-date {
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    margin-top: 8px;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Login Page Styles - RAPIH */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 120px 20px 20px; /* Tambah padding atas untuk countdown */
+    position: relative;
+    z-index: 20;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 500px;
+    margin-top: 60px; /* Jarak dari countdown */
+}
+
+.login-box {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.12),
+        0 8px 16px rgba(0, 0, 0, 0.06);
+    border: 2px solid var(--sakura-color);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 30;
+}
+
+.login-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+.login-title {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.login-subtitle {
+    color: var(--dark-text);
+    margin-bottom: 25px;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.music-info {
+    background-color: rgba(107, 203, 255, 0.1);
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    border-left: 3px solid var(--secondary-color);
+}
+
+.music-info i {
+    margin-right: 8px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-text);
+    font-size: 0.95rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #f9f9f9;
+    font-family: 'Nunito', sans-serif;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(255, 107, 147, 0.15);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    font-family: 'Nunito', sans-serif;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.error-message {
+    background-color: rgba(255, 107, 147, 0.1);
+    color: #ff3860;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: none;
+    border-left: 4px solid #ff3860;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Main Birthday Page Styles */
+.birthday-container {
+    display: none;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0 25px;
+    margin-bottom: 10px;
+}
+
+.logo {
+    font-family: 'Mochiy Pop One', sans-serif;
+    font-size: 2rem;
+    color: var(--secondary-color);
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.5px;
+}
+
+.logo i {
+    margin-right: 10px;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+}
+
+.logout-btn {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Fuji Mountain Background */
+.fuji-background {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.fuji-mountain {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 800px;
+    height: 100%;
+    background: linear-gradient(to top, #7b9acc, #a8c6ff);
+    clip-path: polygon(0% 100%, 15% 0%, 85% 0%, 100% 100%);
+    border-radius: 10px 10px 0 0;
+}
+
+.fuji-snow {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 20%;
+    background-color: rgba(255, 255, 255, 0.95);
+    clip-path: polygon(0% 0%, 15% 100%, 85% 100%, 100% 0%);
+    box-shadow: 0 -4px 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Birthday Content */
+.birthday-content {
+    position: relative;
+    z-index: 25;
+    text-align: center;
+    margin-top: 10px;
+    padding-bottom: 30px;
+}
+
+.birthday-title {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    position: relative;
+    z-index: 30;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    to {
+        text-shadow: 2px 2px 15px rgba(255, 107, 147, 0.3);
+    }
+}
+
+.birthday-person {
+    font-size: 2.2rem;
+    color: var(--secondary-color);
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 30;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Papan Ucapan - SOLUSI FINAL WORD BREAKING */
+.message-wrapper {
+    background-color: var(--board-color);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 0 auto;
+    max-width: 800px;
+    min-height: 400px;
+    max-height: 500px;
+    box-shadow: 
+        0 15px 30px rgba(0, 0, 0, 0.1),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+    position: relative;
+    z-index: 30;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    backdrop-filter: blur(5px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.message-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 15px 15px 0 0;
+}
+
+.message-board {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
+    padding-right: 8px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Scrollbar halus */
+.message-board::-webkit-scrollbar {
+    width: 6px;
+}
+
+.message-board::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 3px;
+}
+
+.message-board::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+    border-radius: 3px;
+}
+
+.message-board::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--secondary-color), var(--primary-color));
+}
+
+/* SOLUSI FINAL: Kata dipindahkan UTUH ke baris berikutnya */
+.message-content {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--dark-text);
+    min-height: 300px;
+    text-align: left;
+    padding: 8px 4px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    
+    /* SOLUSI PASTI: Kata tidak dipotong, dipindahkan utuh */
+    word-break: normal !important; /* Kata tetap utuh */
+    overflow-wrap: break-word !important; /* Pindah ke baris baru jika perlu */
+    word-wrap: break-word !important;
+    hyphens: none !important; /* Tidak ada hyphen otomatis */
+    -webkit-hyphens: none !important;
+    -moz-hyphens: none !important;
+    -ms-hyphens: none !important;
+    
+    white-space: normal !important;
+    
+    flex-grow: 1;
+}
+
+/* Pastikan semua elemen dalam mengikuti aturan yang sama */
+.message-content * {
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    -moz-hyphens: none !important;
+    -ms-hyphens: none !important;
+    white-space: normal !important;
+}
+
+/* Font khusus */
+.message-content strong {
+    font-weight: 700;
+    color: var(--primary-color);
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.message-content em {
+    font-style: italic;
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+/* Kursor ketik */
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.3em;
+    background-color: var(--primary-color);
+    margin-left: 2px;
+    animation: blink 1s infinite;
+    vertical-align: middle;
+    margin-top: 3px;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Dekorasi corner minimalis */
+.corner-decor {
+    position: fixed;
+    width: 100px;
+    height: 100px;
+    z-index: 5;
+    opacity: 0.08;
+    pointer-events: none;
+    background: radial-gradient(circle at center, var(--sakura-color) 0%, transparent 70%);
+}
+
+.corner-decor.top-left {
+    top: 0;
+    left: 0;
+    border-radius: 0 0 100% 0;
+}
+
+.corner-decor.top-right {
+    top: 0;
+    right: 0;
+    border-radius: 0 0 0 100%;
+}
+
+/* Sakura Flowers */
+.sakura-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.sakura {
+    position: absolute;
+    background-color: var(--sakura-color);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.3;
+    animation: fall linear infinite;
+    z-index: 5;
+}
+
+.sakura:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: inherit;
+    border-radius: inherit;
+    transform: rotate(45deg);
+}
+
+/* Snow Flakes */
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.snow {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: snowfall linear infinite;
+    z-index: 6;
+}
+
+/* Status musik */
+.music-status {
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: none;
+    align-items: center;
+    gap: 6px;
+    animation: slideIn 0.5s ease;
+}
+
+.music-status i {
+    color: var(--primary-color);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animations */
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .countdown-container {
+        top: 15px;
+        width: 95%;
+        padding: 12px;
+    }
+    
+    .countdown-title {
+        font-size: 1.1rem;
+    }
+    
+    .time-unit {
+        min-width: 55px;
+        padding: 6px;
+    }
+    
+    .time-unit .number {
+        font-size: 1.4rem;
+    }
+    
+    .time-unit .label {
+        font-size: 0.7rem;
+    }
+    
+    .login-wrapper {
+        margin-top: 50px;
+    }
+    
+    .message-wrapper {
+        margin: 0 15px;
+        padding: 25px;
+        max-height: 450px;
+    }
+    
+    .birthday-title {
+        font-size: 2.2rem;
+    }
+    
+    .birthday-person {
+        font-size: 1.8rem;
+    }
+    
+    .message-content {
+        font-size: 1.15rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .countdown-container {
+        top: 10px;
+        padding: 10px;
+    }
+    
+    .countdown-title {
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+    
+    .countdown-timer {
+        gap: 6px;
+    }
+    
+    .time-unit {
+        min-width: 48px;
+        padding: 5px;
+    }
+    
+    .time-unit .number {
+        font-size: 1.2rem;
+    }
+    
+    .time-unit .label {
+        font-size: 0.65rem;
+    }
+    
+    .countdown-date {
+        font-size: 0.75rem;
+    }
+    
+    .login-container {
+        padding: 100px 15px 15px;
+    }
+    
+    .login-wrapper {
+        margin-top: 40px;
+        max-width: 400px;
+    }
+    
+    .login-box {
+        padding: 30px 20px;
+    }
+    
+    .login-title {
+        font-size: 1.8rem;
+    }
+    
+    .birthday-title {
+        font-size: 2rem;
+    }
+    
+    .birthday-person {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+    
+    .message-wrapper {
+        padding: 20px;
+        margin: 0 10px;
+        min-height: 350px;
+        max-height: 400px;
+    }
+    
+    .message-content {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 10px 0 20px;
+    }
+    
+    .logo {
+        font-size: 1.7rem;
+    }
+    
+    .logout-btn {
+        width: 100%;
+        max-width: 180px;
+        padding: 8px 16px;
+    }
+    
+    .corner-decor {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .music-status {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 10px;
+        font-size: 0.75rem;
+        padding: 6px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .countdown-container {
+        top: 8px;
+        padding: 8px;
+        width: 96%;
+    }
+    
+    .countdown-title {
+        font-size: 0.9rem;
+    }
+    
+    .countdown-timer {
+        gap: 4px;
+    }
+    
+    .time-unit {
+        min-width: 42px;
+        padding: 4px;
+    }
+    
+    .time-unit .number {
+        font-size: 1rem;
+    }
+    
+    .time-unit .label {
+        font-size: 0.6rem;
+    }
+    
+    .countdown-date {
+        font-size: 0.7rem;
+    }
+    
+    .login-container {
+        padding: 90px 10px 10px;
+    }
+    
+    .login-wrapper {
+        margin-top: 35px;
+    }
+    
+    .login-box {
+        padding: 25px 15px;
+    }
+    
+    .login-title {
+        font-size: 1.6rem;
+    }
+    
+    .login-subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .birthday-title {
+        font-size: 1.7rem;
+    }
+    
+    .birthday-person {
+        font-size: 1.4rem;
+    }
+    
+    .message-wrapper {
+        padding: 15px;
+        min-height: 320px;
+        max-height: 380px;
+    }
+    
+    .message-content {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    
+    .corner-decor {
+        width: 50px;
+        height: 50px;
+    }
+}

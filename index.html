@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barakallah Fii Umrik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <!-- Countdown Timer -->
+        <div class="countdown-container">
+            <div class="countdown-title">
+                <i class=""></i> Partnered since
+            </div>
+            <div class="countdown-timer" id="countdownTimer">
+                <div class="time-unit">
+                    <span class="number" id="years">0</span>
+                    <span class="label">Tahun</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number" id="months">0</span>
+                    <span class="label">Bulan</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number" id="days">0</span>
+                    <span class="label">Hari</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number" id="hours">0</span>
+                    <span class="label">Jam</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number" id="minutes">0</span>
+                    <span class="label">Menit</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number" id="seconds">0</span>
+                    <span class="label">Detik</span>
+                </div>
+            </div>
+            <div class="countdown-date">
+                22 Agustus 2025
+            </div>
+        </div>
+
+        <div class="login-wrapper">
+            <div class="login-box">
+                <h1 class="login-title"><i class=""></i> Barakallah Fii Umrik</h1>
+                <p class="login-subtitle">Please enter username us n pass</p>
+                
+                <div class="error-message" id="errorMessage">
+                    Username atau password salah. Silakan coba lagi.
+                </div>
+                
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="username"><i class="fas fa-user"></i> Username</label>
+                        <input type="text" id="username" placeholder="Masukkan username" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="password" placeholder="Masukkan password" required>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> ENTER
+                    </button>
+                </form>
+                
+                <!-- Informasi musik -->
+                <div class="music-info">
+                    <i class=""></i> Created by: M. Haikal Tabrani
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Birthday Page (Hidden by Default) -->
+    <div class="container birthday-container" id="birthdayPage">
+        <div class="header">
+            <div class="logo">
+                <i class=""></i> 20 Januari 2025
+            </div>
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Kembali ke Login
+            </button>
+        </div>
+        
+        <div class="birthday-content">
+            <h1 class="birthday-title">Barakallah Fii Umrik</h1>
+            <h2 class="birthday-person" id="birthdayPerson">Nama Penerima</h2>
+            
+            <!-- Papan Ucapan -->
+            <div class="message-wrapper">
+                <div class="message-board" id="messageBoard">
+                    <div class="message-content" id="typedMessage">
+                        <!-- Pesan akan ditampilkan dengan animasi ketik -->
+                    </div>
+                    <div class="cursor"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dekorasi corner minimalis -->
+        <div class="corner-decor top-left"></div>
+        <div class="corner-decor top-right"></div>
+    </div>
+    
+    <!-- Background Image -->
+    <div class="background-image"></div>
+    
+    <!-- Fuji Mountain Background -->
+    <div class="fuji-background">
+        <div class="fuji-mountain">
+            <div class="fuji-snow"></div>
+        </div>
+    </div>
+    
+    <!-- Sakura Container -->
+    <div class="sakura-container" id="sakuraContainer"></div>
+    
+    <!-- Snow Container -->
+    <div class="snow-container" id="snowContainer"></div>
+    
+    <!-- Audio Element for Background Music -->
+    <audio id="backgroundMusic" preload="none">
+        <source src="musik.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    
+    <!-- Audio fallback online -->
+    <audio id="backgroundMusicOnline" preload="none">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-japanese-zen-577.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Status musik -->
+    <div class="music-status" id="musicStatus">
+        <i class="fas fa-volume-up"></i> Musik sedang diputar
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
